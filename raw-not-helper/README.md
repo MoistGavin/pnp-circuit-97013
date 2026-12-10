@@ -34,3 +34,5 @@ Without a reused binary gate, the binary formula minimum on the samples is 16 fo
 Run `node verify.mjs` in this directory using Node.js and its standard library. The verifier checks the cofactor endpoints and ordinary-input symmetry, and asserts each row of the table. It applies the same separator recurrence as the [earlier formula computations](https://github.com/MoistGavin/pnp-circuit-97013/blob/main/formula/README.md), with one specified negative literal made available in both formulas.
 
 The [complementary upper bound](clamp.md) limits the cone to nine binary gates and at most six reads after pruning.
+
+The [extension through signature cost six](layers-5-6/README.md) then narrows the cone to seven through nine binary gates and at most four reads.

@@ -1,0 +1,15 @@
+{"event": "start", "negated": 1, "signature_layers": [8, 56, 338, 1224, 3621, 8942, 16193], "symmetry_count": 4}
+{"event": "progress", "helper_gates": 5, "minimum_so_far": 16, "negated": 1, "orbits": 500}
+{"event": "progress", "helper_gates": 5, "minimum_so_far": 16, "negated": 1, "orbits": 1000}
+{"event": "progress", "helper_gates": 5, "minimum_so_far": 16, "negated": 1, "orbits": 1500}
+{"event": "progress", "helper_gates": 5, "minimum_so_far": 16, "negated": 1, "orbits": 2000}
+{"cheapest_signature": 47, "event": "complete", "helper_gates": 5, "histogram": [[16, 22], [17, 109], [18, 357], [19, 704], [20, 762], [21, 511]], "minimum": 16, "negated": 1, "orbits": 2465, "seconds": 51.39, "signatures": 8942}
+{"event": "progress", "helper_gates": 6, "minimum_so_far": 16, "negated": 1, "orbits": 500}
+{"event": "progress", "helper_gates": 6, "minimum_so_far": 16, "negated": 1, "orbits": 1000}
+{"event": "progress", "helper_gates": 6, "minimum_so_far": 16, "negated": 1, "orbits": 1500}
+{"event": "progress", "helper_gates": 6, "minimum_so_far": 16, "negated": 1, "orbits": 2000}
+{"event": "progress", "helper_gates": 6, "minimum_so_far": 16, "negated": 1, "orbits": 2500}
+{"event": "progress", "helper_gates": 6, "minimum_so_far": 16, "negated": 1, "orbits": 3000}
+{"event": "progress", "helper_gates": 6, "minimum_so_far": 16, "negated": 1, "orbits": 3500}
+{"event": "progress", "helper_gates": 6, "minimum_so_far": 16, "negated": 1, "orbits": 4000}
+{"cheapest_signature": 175, "event": "complete", "helper_gates": 6, "histogram": [[16, 10], [17, 81], [18, 350], [19, 843], [20, 1412], [21, 1100], [22, 594]], "minimum": 16, "negated": 1, "orbits": 4390, "seconds": 90.36, "signatures": 16193}

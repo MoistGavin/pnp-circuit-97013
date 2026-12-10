@@ -2,6 +2,8 @@
 
 Consider an at-most-16-gate circuit for the L-meta-97013 truth table \(27018376255036494321698597066071\). Suppose it has exactly two NOTs, exactly one of those NOTs reads a raw input directly, and exactly one binary gate is reused after tracing operands through NOTs. The reused gate's cone has between **five and nine binary gates**, including that gate. In the circuit retained below the output NOT, the reused gate is read at most **six** times. This note supplies the upper and multiplicity bounds. [Lower bound and replay](README.md)
 
+The [extension through signature cost six](layers-5-6/README.md) strengthens the combined bounds to seven through nine binary gates and at most four reads.
+
 ## Reduction to an outer formula
 
 Write \(f\) for the table and \(g=\neg f\), with input index \(\sum_{i=0}^6 2^i x_i\). Let \(\neg x_i\) be the raw NOT. Replace the other NOT by a new input \(y\) and fix \(x_i\). The remaining function is monotone in the unfixed raw inputs and in \(y\). The two endpoints of each fixed-bit cofactor of \(f\) are 1 and 0. Therefore the remaining function is 1 at \((0^6,1)\) and 0 at \((1^6,0)\), and monotonicity makes it equal to \(y\) everywhere. Retaining only the other NOT and its ancestors gives an output NOT whose operand computes \(g\) with at most 14 binary gates and the literals \(x_0,\ldots,x_6,\neg x_i\) as available inputs.

@@ -1,0 +1,4 @@
+{"event": "start", "negated": 0, "signature_layers": [8, 56, 310, 1016, 2868, 7041, 13344], "symmetry_count": 24}
+{"cheapest_signature": 47, "event": "complete", "helper_gates": 5, "histogram": [[16, 5], [17, 13], [18, 34], [19, 88], [20, 131], [21, 120]], "minimum": 16, "negated": 0, "orbits": 391, "seconds": 8.45, "signatures": 7041}
+{"event": "progress", "helper_gates": 6, "minimum_so_far": 16, "negated": 0, "orbits": 500}
+{"cheapest_signature": 175, "event": "complete", "helper_gates": 6, "histogram": [[16, 2], [17, 8], [18, 35], [19, 82], [20, 242], [21, 185], [22, 142]], "minimum": 16, "negated": 0, "orbits": 696, "seconds": 14.85, "signatures": 13344}

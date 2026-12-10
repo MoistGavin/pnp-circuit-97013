@@ -31,7 +31,7 @@ Every circuit of at most 16 gates for the target reuses a binary gate after NOT 
 
 A circuit with one NOT and at most one reused binary gate has exact minimum 17. In particular, a circuit of at most 16 gates that uses only one NOT must reuse at least two distinct binary gates. If exactly two are reused, the union of their binary ancestor cones contains at least four gates. [Single reuse proof and replay](shared-cone/README.md) · [Two reused gates](shared-cone/two-reused.md)
 
-With two NOTs, exactly one negating a raw input, and exactly one reused binary gate, a circuit of at most 16 gates has a shared cone of five to nine binary gates and at most six reads below the output NOT. [Raw-negation proof and replays](raw-not-helper/clamp.md)
+With two NOTs, exactly one negating a raw input, and exactly one reused binary gate, a circuit of at most 16 gates has a shared cone of seven to nine binary gates and at most four reads below the output NOT. Four reads require seven binary gates inside the cone and seven outside it. [Raw-negation proof and replays](raw-not-helper/layers-5-6/README.md)
 
 ## Circuit enumeration ledgers
 
