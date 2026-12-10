@@ -27,6 +27,10 @@ The final output reports `propext`, `Classical.choice` and `Quot.sound` for both
 
 The exact minimum for formulas is 17 gates for the target and 16 gates for its complement. The separator recurrence accounts for AND, OR, and NOT at any position in the formula. It uses 25 sample inputs for the lower bounds and verifies the reconstructed formulas on all 128 inputs. [Formula proof and replay](formula/README.md)
 
+## Circuit enumeration ledgers
+
+The computational study of 14-gate circuits includes coverage ledgers for 294,677 candidates with eight binary ancestors before the first NOT. The archive contains the five all-input case ledgers and the corresponding coverage checks. [Ledger archive and replay](cone8/README.md)
+
 ## Provenance
 
 The structural Lean proofs and the generated Lean modules encoding the finite certificate come from Gavin Lewis’s December 4–5, 2026 research run. The verification uses OpenGoat’s circuit semantics and LRAT checker from the pinned upstream checkout. Lean and Mathlib are fetched separately by the replay setup. [OpenGoat library and license](https://github.com/open-goat/pequalnp-proofs/tree/5ba1e089e8c30217a4ad5d6cf4d60796cac99bce)
