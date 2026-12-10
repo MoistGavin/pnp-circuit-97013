@@ -97,11 +97,37 @@ export function cheapestSeparators(on, off, signed = true) {
         if (s > 0) return [phase ? "and" : "or", build(s, c, phase), build(r ^ s, c, phase)];
         return [phase ? "or" : "and", build(r, -s, phase), build(r, c ^ -s, phase)];
     }
+    const r = rows - 1;
+    const c = cols - 1;
+    const phase = signed ? 1 : 0;
+
+    function binaryRoot(gate) {
+        const splitRows = (gate === "or") !== (phase === 1);
+        const full = splitRows ? r : c;
+        const free = full ^ (full & -full);
+        let best = 1024;
+        let chosen = 0;
+        for (let s = free; s; s = (s - 1) & free) {
+            const a = splitRows ? s * cols + c : r * cols + s;
+            const b = splitRows ? (full ^ s) * cols + c : r * cols + (full ^ s);
+            const candidate = 1 + cost[phase][a] + cost[phase][b];
+            if (candidate < best) {
+                best = candidate;
+                chosen = s;
+            }
+        }
+        if (!chosen) return null;
+        const left = splitRows ? build(chosen, c, phase) : build(r, chosen, phase);
+        const right = splitRows ? build(full ^ chosen, c, phase) : build(r, full ^ chosen, phase);
+        return { gates: best, formula: [gate, left, right] };
+    }
+
     const finalState = states - 1;
     return {
         positive: cost[0][finalState],
         negative: signed ? cost[1][finalState] : null,
-        formula: build(rows - 1, cols - 1, signed ? 1 : 0),
+        formula: build(r, c, phase),
+        nonemptyBinaryRoots: { and: binaryRoot("and"), or: binaryRoot("or") },
     };
 }
 
@@ -137,5 +163,27 @@ if (process.argv[1]?.endsWith("formula-97013.mjs")) {
     assert.equal(count(result.formula[1]), 16);
     assert.deepEqual(errors(result.formula), []);
     assert.deepEqual(errors(result.formula[1], true), []);
-    console.log(JSON.stringify({on, off, ...result, verifiedRows: inputs.length}));
+
+    // Monotone complement witnesses on the boundary determine all 128 rows.
+    const complement = cheapestSeparators(minTrue, maxFalse, false);
+    const binaryRootWitnesses = {};
+    for (const [gate, dual] of [["and", "or"], ["or", "and"]]) {
+        const candidate = result.nonemptyBinaryRoots[gate];
+        assert.equal(candidate.gates, 18);
+        assert.equal(count(candidate.formula), 18);
+        assert(on.every((x) => evaluate(candidate.formula, x) === 0));
+        assert(off.every((x) => evaluate(candidate.formula, x) === 1));
+
+        const upper = complement.nonemptyBinaryRoots[dual];
+        assert.equal(upper.gates, 16);
+        assert.equal(count(upper.formula), 16);
+        assert.deepEqual(errors(upper.formula, true), []);
+        const [, left, right] = upper.formula;
+        const witness = [gate, ["not", left], ["not", right]];
+        assert.equal(count(witness), 18);
+        assert.deepEqual(errors(witness), []);
+        binaryRootWitnesses[gate] = witness;
+    }
+    const { nonemptyBinaryRoots, ...minimum } = result;
+    console.log(JSON.stringify({ on, off, ...minimum, binaryRootWitnesses, verifiedRows: inputs.length }));
 }

@@ -1,6 +1,6 @@
 # Exact formula sizes for L-meta-97013
 
-Let \(f(x)\) be the Boolean function whose bit table is \(27018376255036494321698597066071\). Number the variables \(x_0,\ldots,x_6\) and use the bit at index \(\sum_i 2^i x_i\). Over binary AND, binary OR, and unary NOT, with each gate costing one, the minimum formula size is **17 gates for \(f\)** and **16 gates for \(\neg f\)**. The same lower bounds apply to circuits in which only input wires may fan out more than once. A circuit for \(f\) of size at most 16 must therefore reuse an intermediate gate.
+Let \(f(x)\) be the Boolean function whose bit table is \(27018376255036494321698597066071\). Number the variables \(x_0,\ldots,x_6\) and use the bit at index \(\sum_i 2^i x_i\). Over binary AND, binary OR, and unary NOT, with each gate costing one, the minimum formula size is **17 gates for \(f\)** and **16 gates for \(\neg f\)**. For \(f\), fixing the output gate to AND or to OR raises the exact minimum to **18** in each case. The same lower bounds apply to circuits in which only input wires may fan out more than once.
 
 ## Exact lower bound from 25 inputs
 
@@ -21,6 +21,8 @@ Call the resulting minima \(D_0,D_1\), with root NOT omitted from those candidat
 \]
 The binary candidates only refer to proper subrectangles, so the recurrence is finite. Its final costs are \(16,17\). Any formula for the full function must separate these samples. The row and column splits use the same structure as the Karchmer–Wigderson formula correspondence, with the two phases accounting for the cost of internal NOT gates. [Karchmer and Wigderson, *Monotone circuits for connectivity require super-logarithmic depth*](https://doi.org/10.1137/0403021)
 
+For \(f\), the best nonempty split at an AND root and the best at an OR root each cost 18 on these samples. If a split has an empty side, one child alone already separates every sample. That child costs at least 17, and the root adds one more gate. Every optimal 17-gate formula for \(f\) therefore has a NOT at the root. A 16-gate circuit with a binary root must gain at least two gate occurrences when its shared gates are unfolded into a formula.
+
 ## Matching formulas
 
 The replay reconstructs a formula with one NOT gate at the root. Its child is the following monotone 16-gate formula for \(\neg f\).
@@ -32,7 +34,7 @@ The replay reconstructs a formula with one NOT gate at the root. Its child is th
 {}\lor{}&[x_0\land(x_1\lor x_2\lor x_3\lor x_4\lor x_5)].
 \end{aligned}
 \]
-The verifier counts the reconstructed gates and evaluates both outputs on all 128 inputs. The formula lower bound does not exclude smaller circuits that share internal gates.
+The verifier counts the reconstructed gates and evaluates both outputs on all 128 inputs. It also finds monotone 16-gate formulas for the complement with each type of binary root. Applying De Morgan's law at their roots produces the matching 18-gate witnesses for \(f\).
 
 ~~~sh
 node formula-97013.mjs
