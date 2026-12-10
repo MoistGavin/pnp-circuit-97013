@@ -23,6 +23,10 @@ The replay builds the four imported OpenGoat modules and recompiles all 273 supp
 
 The final output reports `propext`, `Classical.choice` and `Quot.sound` for both `VerifyCircuit97013ExactLower13.lower13` and `VerifyCircuit97013ExactLower13.bounds`. The included source establishes a size interval for this specific function.
 
+## Formula size
+
+The exact minimum for formulas is 17 gates for the target and 16 gates for its complement. The separator recurrence accounts for AND, OR, and NOT at any position in the formula. It uses 25 sample inputs for the lower bounds and verifies the reconstructed formulas on all 128 inputs. [Formula proof and replay](formula/README.md)
+
 ## Provenance
 
 The structural Lean proofs and the generated Lean modules encoding the finite certificate come from Gavin Lewis’s December 4–5, 2026 research run. The verification uses OpenGoat’s circuit semantics and LRAT checker from the pinned upstream checkout. Lean and Mathlib are fetched separately by the replay setup. [OpenGoat library and license](https://github.com/open-goat/pequalnp-proofs/tree/5ba1e089e8c30217a4ad5d6cf4d60796cac99bce)
