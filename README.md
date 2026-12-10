@@ -29,6 +29,8 @@ The exact minimum for formulas is 17 gates for the target and 16 gates for its c
 
 Every circuit of at most 16 gates for the target reuses a binary gate after NOT chains are contracted. The proof treats reuse of raw-input negations explicitly. [Binary reuse proof and replay](binary-reuse/README.md)
 
+For a circuit of at most 16 gates with one NOT and one reused binary gate, at most eight binary gates can lie in the reused gate's input cone. [Shared gate proof and replay](shared-cone/README.md)
+
 ## Circuit enumeration ledgers
 
 The computational study of 14-gate circuits includes coverage ledgers for 294,677 candidates with eight binary ancestors before the first NOT. The archive contains the five all-input case ledgers and the corresponding coverage checks. [Ledger archive and replay](cone8/README.md)

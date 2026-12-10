@@ -30,7 +30,7 @@ function literalOptions(on, off, rows, cols) {
 
 // Each state asks for a separator on the specified subsets. Phase zero accepts
 // row samples and rejects column samples. Phase one reverses those roles.
-export function cheapestSeparators(on, off, signed = true) {
+export function cheapestSeparators(on, off, signed = true, includeSubsetCosts = false) {
     const rows = 1 << on.length;
     const cols = 1 << off.length;
     const states = rows * cols;
@@ -123,12 +123,14 @@ export function cheapestSeparators(on, off, signed = true) {
     }
 
     const finalState = states - 1;
-    return {
+    const result = {
         positive: cost[0][finalState],
         negative: signed ? cost[1][finalState] : null,
         formula: build(r, c, phase),
         nonemptyBinaryRoots: { and: binaryRoot("and"), or: binaryRoot("or") },
     };
+    if (includeSubsetCosts) result.positiveSubsetCost = (rowMask, columnMask) => cost[0][rowMask * cols + columnMask];
+    return result;
 }
 
 export function evaluate(formula, x) {
