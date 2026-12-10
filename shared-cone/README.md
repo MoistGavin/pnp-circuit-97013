@@ -1,6 +1,6 @@
-# A shared-cone bound for one-NOT circuits for L-meta-97013
+# One-NOT circuits with at most one reused binary gate
 
-Let \(f\) be the Boolean function with decimal truth table \(27018376255036494321698597066071\), indexed by \(\sum_{i=0}^6 2^i x_i\), and put \(g=\neg f\). Suppose a circuit for \(f\) uses at most 16 gates, exactly one NOT, and exactly one reused binary gate after tracing each operand through NOTs. The binary gates in the cone of that reused gate, including the gate itself, number at most **8**. If the gate has \(d\ge 4\) reads in the positive circuit, its cone also has at most \(12-d\) binary gates.
+Let \(f\) be the Boolean function with decimal truth table \(27018376255036494321698597066071\), indexed by \(\sum_{i=0}^6 2^i x_i\), and put \(g=\neg f\). A circuit for \(f\) with one NOT and at most one reused binary gate requires **at least 17 gates**. Reuse is counted after tracing each operand through NOTs. The known 17-gate formula uses one NOT and attains the bound. [Formula upper bound](../formula/README.md)
 
 ## The positive circuit and its two formulas
 
@@ -9,6 +9,8 @@ Replace the circuit's sole NOT output by a free input \(y\). The resulting outpu
 Keep just the ancestor cone of the NOT. Its operand is a positive AND/OR circuit computing \(g\) with at most 15 binary gates. The minimum monotone formula size of \(g\) is 16, so the reused binary gate must still be present and reused there. The verifier recovers the 16-gate formula minimum independently on the minimal true and maximal false rows. Its separator recurrence partitions positive obligations at OR and negative obligations at AND, and tests each raw variable as a leaf of cost zero. These rows determine a monotone function. [Earlier formula calculation](https://github.com/MoistGavin/pnp-circuit-97013/blob/main/formula/README.md)
 
 Call the reused gate's output \(h\), let \(k\) be the number of binary gates in its cone, and let \(q\) count the other binary gates. The cone of \(h\) is a formula. Every ancestor gate of \(h\) reaches the output through \(h\), since a distinct path would branch at a second reused binary gate. Cutting all \(d\ge 2\) reads of \(h\) turns the rest of the circuit into a formula \(F(h,x_R)\), where \(R\) consists of its distinct raw input coordinates. Its \(q+1\) leaves give \(|R|\le q+1-d\).
+
+Suppose the full circuit has at most 16 gates. The positive circuit then has \(k+q\le 15\). The outer-formula checks below exclude \(q\le 7\), forcing \(k\le 7\). The independent [small-cone check](small-cone.md) proves \(k+q\ge 16\) whenever \(k\le 8\), a contradiction. The no-reuse case is already a formula.
 
 ## Replacing the outer formula when it has at most four gates
 
@@ -33,7 +35,7 @@ h,\quad h\lor za,\quad h\lor zb,\quad h\lor zab,\quad h\lor z(a\lor b),\quad h\l
 
 Each expression uses \(h\) once and at most three gates. Substituting the cone formula for that occurrence in either case gives a monotone formula for \(g\) with at most \(k+q\le 15\) gates. This contradicts the formula minimum, so \(q\ge 5\) and \(k\le 10\).
 
-## Outer formulas with five or six gates
+## Outer formulas with five to seven gates
 
 For each set \(R\) with at most \(q-1\) raw coordinates, enumerate the monotone truth tables of formulas with up to \(q\) binary gates on \(h,x_R\). Build one table of minimum costs with arbitrary uses of \(h\), one with at most one use, and one with zero uses. A binary gate joins two arbitrary formulas for the first table, one zero-use and one at-most-one-use formula for the second, or two zero-use formulas for the third. A formula for the outer function with at most one \(h\) and at most \(q\) gates would give a formula for \(g\) with at most 15 gates, so discard such outer functions.
 
@@ -43,8 +45,9 @@ For each remaining outer function, check \(F(0,r)\le A(r)\) and \(F(1,r)\ge B(r)
 | ---: | ---: | ---: | ---: |
 | 5 | 10 | 15 | 14 |
 | 6 | 9 | 364 | 13 |
+| 7 | 8 | 4,156 | 11 |
 
-Each minimum exceeds the helper budget. Thus \(q\ge 7\) and \(k\le 8\).
+Each minimum exceeds the helper budget. Thus \(q\ge 8\) and \(k\le 7\).
 
 ## Higher multiplicity
 
@@ -52,11 +55,12 @@ Here \(d\) counts reads in the remaining positive circuit. If \(d\ge 4\) and \(q
 
 ## Replay
 
-Run the two checks from this directory with Node.js and its standard library.
+Run the three checks from this directory with Node.js and its standard library.
 
 ```sh
 node verify.mjs
 node verify-large-cone.mjs
+node verify-small-cone.mjs
 ```
 
-The first covers the cofactor cases for an outer formula with at most four gates. The second checks the exact counts and helper floors in the table.
+The first covers the cofactor cases for an outer formula with at most four gates. The second checks the exact counts and helper floors in the table. The third enumerates the inner signatures for cones up to eight gates and computes the outer minimum for each orbit.

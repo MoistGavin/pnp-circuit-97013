@@ -10,33 +10,51 @@ const { positiveSubsetCost } = cheapestSeparators(minTrue, maxFalse, false, true
 function enumerate(rawCount, budget) {
     const half = 1 << rawCount;
     const mask = (1n << BigInt(half)) - 1n;
-    const variables = Array.from({ length: rawCount }, (_, i) =>
-        Array.from({ length: 2 * half }, (_, k) => k).reduce(
-            (word, k) => k >> i & 1 ? word | 1n << BigInt(k) : word, 0n));
+    const variables = Array.from({ length: rawCount }, (_, i) => {
+        let table = 0n;
+        for (let assignment = 0; assignment < 2 * half; assignment++) {
+            if (assignment >> i & 1) table |= 1n << BigInt(assignment);
+        }
+        return table;
+    });
     const leaves = [...variables, mask << BigInt(half)];
-    const levels = [[new Set(leaves)], [new Set(leaves)], [new Set(variables)]];
-    const seen = [new Set(leaves), new Set(leaves), new Set(variables)];
+    const levels = [[leaves], [leaves], [variables]];
+    const lowWord = (1n << 64n) - 1n;
+    // Keep the upper bits and XOR a function of them into the bottom word.
+    // This bijection avoids long runs of equal bottom words in the hash sets.
+    const key = half < 64 ? (word => word) : (word => {
+        const high = word >> 64n;
+        return word ^ ((high * 0x9e3779b97f4a7c15n) & lowWord);
+    });
+    const seen = levels.map(([words]) => new Set(words.map(key)));
     for (let cost = 1; cost <= budget; cost++) {
-        const next = [new Set(), new Set(), new Set()];
-        for (let i = 0; i < cost; i++) {
-            const j = cost - i - 1;
-            for (let kind = 0; kind < 3; kind++) {
+        const next = [[], [], []];
+        for (let kind = 0; kind < 3; kind++) {
+            const known = seen[kind];
+            for (let i = 0; i < cost; i++) {
+                const j = cost - i - 1;
+                if (kind !== 1 && i > j) break;
                 const left = levels[kind === 1 ? 2 : kind][i];
                 const right = levels[kind][j];
                 for (const a of left) for (const b of right) {
                     const and = a & b;
+                    const andKey = key(and);
+                    if (!known.has(andKey)) {
+                        known.add(andKey);
+                        next[kind].push(and);
+                    }
                     const or = a | b;
-                    if (!seen[kind].has(and)) next[kind].add(and);
-                    if (!seen[kind].has(or)) next[kind].add(or);
+                    const orKey = key(or);
+                    if (!known.has(orKey)) {
+                        known.add(orKey);
+                        next[kind].push(or);
+                    }
                 }
             }
         }
-        for (let kind = 0; kind < 3; kind++) {
-            levels[kind].push(next[kind]);
-            for (const signature of next[kind]) seen[kind].add(signature);
-        }
+        for (let kind = 0; kind < 3; kind++) levels[kind].push(next[kind]);
     }
-    return [...seen[0]].filter(word => !seen[1].has(word));
+    return levels[0].flat().filter(word => !seen[1].has(key(word)));
 }
 
 function* choices(start, remaining, current = []) {
@@ -90,9 +108,10 @@ function check(budget) {
     return { outerBudget: budget, helperBudget: limit, candidates: count, minimumHelperOnSamples: shortest };
 }
 
-const results = [check(5), check(6)];
+const results = [check(5), check(6), check(7)];
 assert.deepEqual(results, [
     { outerBudget: 5, helperBudget: 10, candidates: 15, minimumHelperOnSamples: 14 },
     { outerBudget: 6, helperBudget: 9, candidates: 364, minimumHelperOnSamples: 13 },
+    { outerBudget: 7, helperBudget: 8, candidates: 4156, minimumHelperOnSamples: 11 },
 ]);
 console.log(JSON.stringify(results));
