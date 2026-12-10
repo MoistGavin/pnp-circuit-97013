@@ -23,6 +23,8 @@ The binary candidates only refer to proper subrectangles, so the recurrence is f
 
 For \(f\), the best nonempty split at an AND root and the best at an OR root each cost 18 on these samples. If a split has an empty side, one child alone already separates every sample. That child costs at least 17, and the root adds one more gate. Every optimal 17-gate formula for \(f\) therefore has a NOT at the root. A 16-gate circuit with a binary root must gain at least two gate occurrences when its shared gates are unfolded into a formula.
 
+A second separator calculation proves that **every circuit of at most 16 gates for \(f\) must reuse a binary gate**, even allowing reuse of raw-input negations. [Binary reuse proof and replay](../binary-reuse/README.md)
+
 ## Matching formulas
 
 The replay reconstructs a formula with one NOT gate at the root. Its child is the following monotone 16-gate formula for \(\neg f\).

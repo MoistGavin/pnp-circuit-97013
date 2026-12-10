@@ -25,7 +25,9 @@ The final output reports `propext`, `Classical.choice` and `Quot.sound` for both
 
 ## Formula size
 
-The exact minimum for formulas is 17 gates for the target and 16 gates for its complement. The separator recurrence accounts for AND, OR, and NOT at any position in the formula. It uses 25 sample inputs for the lower bounds and verifies the reconstructed formulas on all 128 inputs. [Formula proof and replay](formula/README.md)
+The exact minimum for formulas is 17 gates for the target and 16 gates for its complement. If the target's output gate is AND or OR, the minimum is 18. The separator recurrence uses 25 sample inputs for the lower bounds and verifies the reconstructed formulas on all 128 inputs. [Formula proof and replay](formula/README.md)
+
+Every circuit of at most 16 gates for the target reuses a binary gate after NOT chains are contracted. The proof treats reuse of raw-input negations explicitly. [Binary reuse proof and replay](binary-reuse/README.md)
 
 ## Circuit enumeration ledgers
 
