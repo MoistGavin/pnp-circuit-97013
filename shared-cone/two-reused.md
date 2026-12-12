@@ -14,3 +14,5 @@ For each pair, record the signatures of $x$ and $y$ on the 10 minimal true and e
 | 3 | 17,536 | 1,026 | 13 | 12 |
 
 Both minima exceed the available budget. Run `node verify-two-reused.mjs` from this directory to replay the counts and minima.
+
+The [four-gate calculation](two-reused-four/README.md) strengthens this lower bound to five gates in the union.

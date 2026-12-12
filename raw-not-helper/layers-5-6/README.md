@@ -2,6 +2,8 @@
 
 For the L-meta-97013 truth table, consider a circuit of at most 16 gates with exactly two NOTs, exactly one direct raw-input negation, and exactly one reused binary gate after NOTs are traced. Its reused gate has **seven to nine binary gates in its cone**, including that gate. In the circuit retained below the output NOT, the reused gate is read at most four times. If it is read four times, there are seven binary gates in its cone and seven outside it.
 
+The [four-read exclusion](../four-reads/README.md) reduces the possible number of retained reads to two or three.
+
 The previous reductions put the nonraw NOT at the output and reduce to at most 14 binary gates computing the complement. The positive raw literals and the one negated raw literal are available as free leaves in this binary count. Cutting reads of the reused gate leaves an inner and an outer formula. The companion calculation excludes cones of size at most four. The bound for the outer formula excludes cones of size at least ten and gives \(q\ge d+3\) when the retained outer formula has \(q\) binary gates and \(d\ge4\) reads of the helper. [Companion replay](../README.md) · [Outer formula bound](../clamp.md)
 
 ## Verified extension
